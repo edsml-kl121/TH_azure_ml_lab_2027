@@ -1,107 +1,110 @@
-### LAB 0 Setup Azure ML
-Please Create a resource group called
+# Azure Machine Learning Lab Setup
+
+## LAB 0: Setup Azure ML
+
+### Step 1: Create Resource Group
+
+Create a resource group with the following naming convention:
 
 `rg-azureml-<yourname>-<date>`
+
 ![alt text](images/image.png)
 ![alt text](images/image1.png)
-select `EAST US`
 
-Locate inside the resource group. Create the Azure ML resource. "Search Azure Machine Learning"
+Select `EAST US` as the region.
+
+### Step 2: Create Azure Machine Learning Resource
+
+1. Navigate inside the resource group
+2. Search for "Azure Machine Learning" and select it
+
 ![alt text](images/image-1.png)
 
+3. Create a new Azure Machine Learning resource with the name:
 
-
-Then
-Create a Azure Machine Learning resource
-`azure-ml-east-us`
+   `azure-ml-east-us`
 
 ![alt text](images/image-2.png)
 
-Skip all (Make sure enable public access from all network)
+4. Skip all optional settings (ensure "Enable public access from all networks" is selected)
+5. Review and create
 
-Then, review and create.
-
-Here are the list of resources you should see being created:
+The following resources will be created:
 
 ![alt text](images/image-3.png)
 
-Please locate to AzureML and click "Launch Studio"
+### Step 3: Launch Azure ML Studio
+
+1. Navigate to the Azure ML resource
+2. Click "Launch Studio"
 
 ![alt text](images/image-4.png)
 
-You will be directed to this Azure ML page.
+You will be directed to the Azure ML Studio page:
 
 ![alt text](images/image-5.png)
 
-**Compute setup**
+### Step 4: Compute Setup
 
-Please go to `Compute` -> `Compute Clusters` and create a compute cluster.
+#### Create Compute Cluster
 
-Please create a compute cluster with
-CPU, Dedicated, Standard_DS3_v2 (4 Cores, 14 GB RAM, 28 GB Storage).
+1. Navigate to `Compute` → `Compute Clusters`
+2. Create a new compute cluster with the following specifications:
+   - **Type:** CPU, Dedicated
+   - **Size:** Standard_DS3_v2 (4 Cores, 14 GB RAM, 28 GB Storage)
+
 ![alt text](images/image-6.png)
 
-Create a cluster name: 
-- `Cluster name: `azuremlworkshopcluster
-- `Min Node`: 0
-- `Max Node`: 1
+3. Configure the cluster:
+   - **Cluster name:** `azuremlworkshopcluster`
+   - **Min Node:** 0
+   - **Max Node:** 1
+
 ![alt text](images/image-7.png)
 
-Here, the node is successfully provisioned:
+The node will be successfully provisioned:
 
 ![alt text](images/image-8.png)
 
-Please click inside the created compute cluster and assign yourself the `managed identity role`
+#### Follow this part if you are denied access to storage account keys:
+
+
+#### Configure Managed Identity
+
+1. Click inside the created compute cluster
+2. Assign yourself the `managed identity role`
 
 ![alt text](images/image-9.png)
 
-Then create a `system-assigned` managed identity
+3. Create a `system-assigned` managed identity
 
 ![alt text](images/image-10.png)
 
-& Locate to blob storage to assign 
+#### Configure Storage Permissions
 
-1. user: yourself, service principal: azure-ml-<yourname> and select the `azuremlworkshopcluster`
-2. azure ML managed identity
-sufficient permission of `storage data blob contributor` to your user account & to `azureml` instance. and assign as below
+Navigate to blob storage and assign the following permissions as `Storage Blob Data Contributor`:
+
+1. **User:** Yourself
+2. **Service Principal:** `azure-ml-<yourname>` and select the `azuremlworkshopcluster`
+3. **Azure ML managed identity**
 
 ![alt text](images/image-11.png)
 ![alt text](images/image-12.png)
 ![alt text](images/image-13.png)
 
-### Storage authentication type:
+### Step 5: Configure Storage Authentication
 
-please locate to `connections` and change the `authentication type` to `entra`
+1. Navigate to `Connections`
+2. Change the `authentication type` to `Entra ID`
+
 ![alt text](images/image-6-copy.png)
 
 ![alt text](images/image-7-copy.png)
 
 ![alt text](images/image-8-copy.png)
 
-## Done
+---
 
+## Setup Complete
 
-### Graveyard
-**Note** if you encounter `You don't have permissions to perform upload action on this datastore "workspaceblobstore" because its connection is set to use Account key, while key access is disabled in the storage account. You need to migrate your hub/workspace to use identity... `
-![alt text](images/<Screenshot 2569-03-01 at 21.25.14.png>)
-
-please locate to `connections` and change the `authentication type` to `entra`
-![alt text](images/image-6.png)
-
-![alt text](images/image-7.png)
-
-![alt text](images/image-8.png)
-
-Next, locate back to the portal to give yourself enough privillege of `storage data blob contributor`. First locate the Storage account -> IAM -> add roles
-
-![alt text](images/image-11.png)
-
-![alt text](images/image-12.png)
-Add yourself
-![alt text](images/image-13.png)
-
-You should successfully be able to upload your dataset.
-![alt text](images/image-14.png)
-
-Review the dataset you uploaded and keep clicking next.
-![alt text](images/image-15.png)
+You are now ready to proceed with the Azure ML labs!
