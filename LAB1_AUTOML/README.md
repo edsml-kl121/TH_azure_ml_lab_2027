@@ -17,10 +17,10 @@
 
 1. Select `classification` as the task type
 2. Click on **Create dataset**
-3. Name your dataset: `titantic_dataset`
+3. Name your dataset: `titantic_dataset_cleaned`
 
 ![alt text](images/image-2.png)
-![alt text](images/image-3.png)
+![alt text](images/name_dataset.png)
 
 4. Choose `From local files`
 5. Proceed with the `workspaceblobstore` that has been automatically created
@@ -30,11 +30,11 @@
 
 6. Review the dataset you uploaded and continue clicking **Next**
 
-![alt text](images/image-15.png)
+![alt text](images/cleaned_data.png)
 
-7. Continue with your `titantic_dataset`
+7. Continue with your `titantic_dataset_cleaned`
 
-![alt text](images/image-17.png)
+![alt text](images/updated_cleaned.png)
 
 ### Step 3: Configure Compute and Submit
 
