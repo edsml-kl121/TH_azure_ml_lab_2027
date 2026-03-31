@@ -36,6 +36,9 @@
 
 ![alt text](images/updated_cleaned.png)
 
+8. please go to limits and choose `max_trials` to be 3.
+![alt text](image.png)
+
 ### Step 3: Configure Compute and Submit
 
 1. Navigate to `compute` section
